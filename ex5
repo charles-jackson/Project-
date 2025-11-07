@@ -1,0 +1,78 @@
+EXP5:
+
+ index.html
+C:\apache-tomcat-9.0.110\webapps\EXP5\index.html
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Login Form</h2>
+<form action="LoginServlet" method="post">
+ Name: <input type="text" name="user"><br><br>
+ <input type="submit" value="Login">
+</form>
+</body>
+</html>
+LoginServlet.java
+C:\apache-tomcat-9.0.110\webapps\EXP5\src\LoginServlet.java
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+public class LoginServlet extends HttpServlet {
+ public void doPost(HttpServletRequest req, HttpServletResponse res)
+ throws ServletException, IOException {
+ res.setContentType("text/html");
+ PrintWriter out = res.getWriter();
+ String name = req.getParameter("user");
+ out.println("<h2>Welcome " + name + "!</h2>");
+ }
+}
+SessionServlet.java
+C:\apache-tomcat-9.0.110\webapps\EXP5\src\SessionServlet.java
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+public class SessionServlet extends HttpServlet {
+ public void doGet(HttpServletRequest req, HttpServletResponse res)
+ throws ServletException, IOException {
+ res.setContentType("text/html")
+
+PrintWriter out = res.getWriter();
+ HttpSession session = req.getSession();
+ Integer count = (Integer) session.getAttribute("count");
+ if (count == null) count = 1;
+ else count++;
+ session.setAttribute("count", count);
+ out.println("<h2>Session ID: " + session.getId() + "</h2>");
+ out.println("<p>You visited " + count + " times.</p>");
+ }
+} 
+web.xml
+ Path:
+C:\apache-tomcat-9.0.110\webapps\EXP5\WEB-INF\web.xml
+<web-app>
+ <servlet>
+ <servlet-name>LoginServlet</servlet-name>
+ <servlet-class>LoginServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+ <servlet-name>LoginServlet</servlet-name>
+ <url-pattern>/LoginServlet</url-pattern>
+ </servlet-mapping>
+ <servlet>
+ <servlet-name>SessionServlet</servlet-name>
+<servlet-class>SessionServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+ <servlet-name>SessionServlet</servlet-name>
+ <url-pattern>/SessionServlet</url-pattern>
+ </servlet-mapping>
+</web-app>
+C:\apache-tomcat-9.0.110\webapps\EXP5\
+│
+├── index.html
+│
+└── WEB-INF\
+ ├── web.xml
+ └── classes\
+ ├── LoginServlet.class
+ └── SessionServlet.class
