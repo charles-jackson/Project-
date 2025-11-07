@@ -1,0 +1,37 @@
+form_validation.html:
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form Validation using DHTML</title>
+<script>
+function validateForm() {
+ var name = document.myForm.username.value;
+ var email = document.myForm.email.value;
+ var msg = "";
+if (name == "") {
+ msg += "Name is required.\n";
+ }
+ if (email == "") {
+ msg += "Email is required.\n";
+ } else if (email.indexOf("@") == -1) {
+ msg += "Enter a valid email address.\n";
+ }
+ if (msg != "") {
+ alert(msg);
+ return false;
+ } else {
+ alert("Form submitted successfully!");
+ return true;
+ }
+}
+</script>
+</head>
+<body>
+<h2>Client Side Form Validation using DHTML</h2>
+<form name="myForm" onsubmit="return validateForm()">
+ Name: <input type="text" name="username"><br><br>
+ Email: <input type="text" name="email"><br><br>
+ <input type="submit" value="Submit">
+</form>
+</body>
+</html>
