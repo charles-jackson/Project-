@@ -1,0 +1,25 @@
+ 
+ ExamClient.html:
+<html>
+<head>
+<title>Online Exam</title>
+<style>
+body { background:black; color:cyan; font-family:courier; }
+h2 { color:yellow; text-align:center; }
+</style>
+</head>
+<body>
+<h2>ONLINE EXAMINATION</h2>
+<form method="post" action="ExamServer.jsp">
+1. All computers must have <br>
+<input type="radio" name="ans1" value="Operating System">Operating System
+<input type="radio" name="ans1" value="Application Software">Application Software
+<br><br>
+2. The term PC means <br>
+<input type="radio" name="ans2" value="Personal Computer">Personal Computer
+<input type="radio" name="ans2" value="Private Computer">Private Computer
+<br><br>
+3. C was developed by <br>
+<input type="radio" name="ans3" value="Dennis Ritchie">Dennis Ritchie
+<input type="radio" name="ans3" value="Stroustrup">Stroustrup
+<br><br>
