@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Scheduler</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input, button { margin: 5px; }
+    ul { list-style-type: none; padding: 0; }
+    li { margin: 5px 0; background: #f0f0f0; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h2>Event Scheduler</h2>
+  <input type="text" id="eventName" placeholder="Event Name">
+  <input type="date" id="eventDate">
+  <input type="time" id="eventTime">
+  <button onclick="addEvent()">Add Event</button>
+
+  <h3>Scheduled Events:</h3>
+  <ul id="eventList"></ul>
+
+  <script>
+    function addEvent() {
+      const name = document.getElementById('eventName').value;
+      const date = document.getElementById('eventDate').value;
+      const time = document.getElementById('eventTime').value;
+
+      if (name && date && time) {
+        const list = document.getElementById('eventList');
+        const item = document.createElement('li');
+        item.textContent = `${name} - ${date} at ${time}`;
+        list.appendChild(item);
+
+        document.getElementById('eventName').value = '';
+        document.getElementById('eventDate').value = '';
+        document.getElementById('eventTime').value = '';
+      } else {
+        alert('Please fill all fields');
+      }
+    }
+  </script>
+</body>
+</html>
